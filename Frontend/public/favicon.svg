@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#8E3214"/>
+  <rect x="3" y="3" width="58" height="58" rx="13" stroke="#F6B58D" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Four-part interwoven architectural lattice -->
+  <path d="M32 10L44 22L32 34L20 22L32 10Z" stroke="#F5DCC3" stroke-width="2.75" stroke-linejoin="round"/>
+  <path d="M32 30L44 42L32 54L20 42L32 30Z" stroke="#F6B58D" stroke-width="2.75" stroke-linejoin="round"/>
+  <path d="M10 32L22 20L34 32L22 44L10 32Z" stroke="#F5DCC3" stroke-width="2.75" stroke-linejoin="round"/>
+  <path d="M30 32L42 20L54 32L42 44L30 32Z" stroke="#F6B58D" stroke-width="2.75" stroke-linejoin="round"/>
+  <!-- Central connected core (AI Muted Teal Spark / Key Aperture) -->
+  <circle cx="32" cy="32" r="5" fill="#76B7A8" stroke="#F5DCC3" stroke-width="1.5"/>
+</svg>

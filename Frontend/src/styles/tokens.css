@@ -1,0 +1,131 @@
+/* ==========================================================================
+   KeySutra Design System — Centralized Color, Typography & Elevation Tokens
+   Ancient Indian Heritage × Modern AI SaaS
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  /* Core Palette Tokens */
+  --ks-terracotta: #8E3214;
+  --ks-sienna: #A94B20;
+  --ks-copper: #D47C4B;
+  --ks-peach: #F6B58D;
+  --ks-sandstone: #E2B69D;
+  --ks-ivory: #F5DCC3;
+  --ks-deep-brown: #35251E;
+  --ks-muted-teal: #397F78;
+
+  /* Semantic Light Theme Surfaces & Typography */
+  --ks-bg-app: #FAF6F1;
+  --ks-bg-surface: #FFFFFF;
+  --ks-bg-secondary: #F5E6DA;
+  --ks-bg-elevated: #FFFDFB;
+  --ks-bg-muted: #EFE3D8;
+  --ks-bg-overlay: rgba(53, 37, 30, 0.45);
+
+  --ks-text-heading: #38251D;
+  --ks-text-primary: #38251D;
+  --ks-text-body: #66564C;
+  --ks-text-muted: #8C786C;
+  --ks-text-on-brand: #FAF6F1;
+
+  --ks-brand-primary: #8E3214;
+  --ks-brand-primary-hover: #74270E;
+  --ks-brand-secondary: #A94B20;
+  --ks-brand-accent: #D47C4B;
+  --ks-brand-soft: rgba(142, 50, 20, 0.08);
+  --ks-brand-soft-strong: rgba(142, 50, 20, 0.14);
+
+  --ks-border: #E8D6C9;
+  --ks-border-strong: #D6BCAE;
+
+  /* AI / Intelligence Accents */
+  --ks-ai-accent: #397F78;
+  --ks-ai-accent-hover: #2E6761;
+  --ks-ai-soft: rgba(57, 127, 120, 0.10);
+  --ks-ai-border: rgba(57, 127, 120, 0.28);
+
+  /* Semantic Status Colors (harmonized with Sandstone/Terracotta) */
+  --ks-success: #2E6F5E;
+  --ks-success-soft: rgba(46, 111, 94, 0.11);
+  --ks-warning: #B45D1E;
+  --ks-warning-soft: rgba(212, 124, 75, 0.16);
+  --ks-danger: #A62C22;
+  --ks-danger-soft: rgba(166, 44, 34, 0.10);
+  --ks-info: #397F78;
+  --ks-info-soft: rgba(57, 127, 120, 0.10);
+
+  /* Shadows & Radii */
+  --ks-shadow-xs: 0 1px 2px rgba(56, 37, 29, 0.05);
+  --ks-shadow-sm: 0 2px 8px rgba(56, 37, 29, 0.06), 0 1px 2px rgba(56, 37, 29, 0.04);
+  --ks-shadow-md: 0 8px 24px rgba(56, 37, 29, 0.08), 0 2px 6px rgba(56, 37, 29, 0.04);
+  --ks-shadow-lg: 0 20px 48px rgba(56, 37, 29, 0.14), 0 4px 12px rgba(56, 37, 29, 0.06);
+
+  /* Texture Opacity Controls */
+  --ks-texture-stroke: rgba(142, 50, 20, 0.08);
+  --ks-texture-stroke-strong: rgba(142, 50, 20, 0.14);
+  --ks-texture-ai-stroke: rgba(57, 127, 120, 0.12);
+  --ks-parchment-tint: rgba(226, 182, 157, 0.16);
+
+  /* Typography */
+  --ks-font-display: 'Playfair Display', Georgia, Cambria, serif;
+  --ks-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  /* Semantic Dark Theme Surfaces & Typography */
+  --ks-bg-app: #241711;
+  --ks-bg-surface: #35231B;
+  --ks-bg-secondary: #2D1D16;
+  --ks-bg-elevated: #493025;
+  --ks-bg-muted: #3F2A21;
+  --ks-bg-overlay: rgba(18, 10, 7, 0.72);
+
+  --ks-text-heading: #F5DCC3;
+  --ks-text-primary: #F5DCC3;
+  --ks-text-body: #D0AD96;
+  --ks-text-muted: #A98670;
+  --ks-text-on-brand: #241711;
+
+  --ks-brand-primary: #F6B58D;
+  --ks-brand-primary-hover: #F8C5A5;
+  --ks-brand-secondary: #D47C4B;
+  --ks-brand-accent: #D47C4B;
+  --ks-brand-soft: rgba(246, 181, 141, 0.12);
+  --ks-brand-soft-strong: rgba(246, 181, 141, 0.22);
+
+  --ks-border: #604435;
+  --ks-border-strong: #7A5845;
+
+  /* AI / Intelligence Accents */
+  --ks-ai-accent: #76B7A8;
+  --ks-ai-accent-hover: #8FC7BA;
+  --ks-ai-soft: rgba(118, 183, 168, 0.14);
+  --ks-ai-border: rgba(118, 183, 168, 0.32);
+
+  /* Semantic Status Colors */
+  --ks-success: #76B7A8;
+  --ks-success-soft: rgba(118, 183, 168, 0.15);
+  --ks-warning: #F6B58D;
+  --ks-warning-soft: rgba(246, 181, 141, 0.15);
+  --ks-danger: #F08A7E;
+  --ks-danger-soft: rgba(240, 138, 126, 0.15);
+  --ks-info: #76B7A8;
+  --ks-info-soft: rgba(118, 183, 168, 0.15);
+
+  /* Shadows */
+  --ks-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --ks-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.30);
+  --ks-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+  --ks-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.50);
+
+  /* Texture Opacity Controls */
+  --ks-texture-stroke: rgba(246, 181, 141, 0.09);
+  --ks-texture-stroke-strong: rgba(246, 181, 141, 0.16);
+  --ks-texture-ai-stroke: rgba(118, 183, 168, 0.14);
+  --ks-parchment-tint: rgba(212, 124, 75, 0.08);
+
+  color-scheme: dark;
+}

@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KeySutra — Product Documentation &amp; Interactive Demo Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root,
+    [data-theme="light"] {
+      --bg-app: #FAF6F1;
+      --bg-surface: #FFFFFF;
+      --bg-secondary: #F5E6DA;
+      --bg-elevated: #FFFDFB;
+      --text-heading: #38251D;
+      --text-body: #66564C;
+      --text-muted: #8C786C;
+      --brand-primary: #8E3214;
+      --brand-secondary: #A94B20;
+      --brand-accent: #D47C4B;
+      --text-on-brand: #FAF6F1;
+      --border: #E8D6C9;
+      --border-strong: #D6BCAE;
+      --ai-accent: #397F78;
+      --ai-soft: rgba(57, 127, 120, 0.10);
+      --ai-border: rgba(57, 127, 120, 0.28);
+      --shadow-sm: 0 2px 10px rgba(56, 37, 29, 0.06);
+      --shadow-md: 0 12px 32px rgba(56, 37, 29, 0.10);
+      --code-bg: #35251E;
+      --code-text: #F5DCC3;
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #241711;
+      --bg-surface: #35231B;
+      --bg-secondary: #2D1D16;
+      --bg-elevated: #493025;
+      --text-heading: #F5DCC3;
+      --text-body: #D0AD96;
+      --text-muted: #A98670;
+      --brand-primary: #F6B58D;
+      --brand-secondary: #D47C4B;
+      --brand-accent: #D47C4B;
+      --text-on-brand: #241711;
+      --border: #604435;
+      --border-strong: #7A5845;
+      --ai-accent: #76B7A8;
+      --ai-soft: rgba(118, 183, 168, 0.14);
+      --ai-border: rgba(118, 183, 168, 0.34);
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.30);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --code-bg: #1A100C;
+      --code-text: #F5DCC3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-body);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Heritage Texture System */
+    .texture-jaali {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%238E3214' stroke-opacity='0.065' stroke-width='1'%3E%3Cpath d='M32 0L64 32L32 64L0 32Z'/%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3Cpath d='M32 14L50 32L32 50L14 32Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 64px 64px;
+    }
+
+    [data-theme="dark"] .texture-jaali {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23F6B58D' stroke-opacity='0.07' stroke-width='1'%3E%3Cpath d='M32 0L64 32L32 64L0 32Z'/%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3Cpath d='M32 14L50 32L32 50L14 32Z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .texture-parchment {
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(226, 182, 157, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(226, 182, 157, 0.14) 0%, transparent 50%);
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-heading);
+      line-height: 1.1;
+    }
+
+    .brand-title span {
+      color: var(--brand-primary);
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text-heading);
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--brand-accent);
+    }
+
+    .btn-primary {
+      background: var(--brand-primary);
+      color: var(--text-on-brand);
+      border-color: var(--brand-primary);
+    }
+
+    /* Layout */
+    .layout {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static !important;
+      }
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 86px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar h4 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 14px 0 8px;
+    }
+
+    .sidebar h4:first-child {
+      margin-top: 0;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-body);
+      text-decoration: none;
+      transition: 0.15s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: var(--bg-secondary);
+      color: var(--brand-primary);
+      font-weight: 600;
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      min-width: 0;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero {
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ai-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--ai-soft);
+      color: var(--ai-accent);
+      border: 1px solid var(--ai-border);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(28px, 4vw, 40px);
+      color: var(--text-heading);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 24px;
+      color: var(--text-heading);
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin: 16px 0 6px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .tile {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .tile-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 6px;
+    }
+
+    .tile p {
+      font-size: 13px;
+      color: var(--text-body);
+    }
+
+    /* Interactive Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text-body);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--brand-primary);
+      color: var(--text-on-brand);
+      border-color: var(--brand-primary);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    th,
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-secondary);
+      color: var(--text-heading);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Code blocks */
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 16px 18px;
+      border-radius: 14px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.55;
+      margin-top: 12px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--bg-secondary);
+      color: var(--brand-primary);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--brand-primary);
+    }
+
+    .badge-ai {
+      background: var(--ai-soft);
+      color: var(--ai-accent);
+      border-color: var(--ai-border);
+    }
+
+    ul.steps {
+      margin: 10px 0 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .swatch {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 11px;
+    }
+
+    .swatch-color {
+      height: 48px;
+    }
+
+    .swatch-meta {
+      padding: 8px 10px;
+      background: var(--bg-elevated);
+    }
+
+    .swatch-meta strong {
+      display: block;
+      color: var(--text-heading);
+    }
+  </style>
+</head>
+
+<body class="texture-jaali">
+
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#overview" class="brand">
+        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="#F5E6DA" stroke="#E8D6C9" stroke-width="2" />
+          <path d="M32 10L44 22L32 34L20 22L32 10Z" stroke="#8E3214" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M32 30L44 42L32 54L20 42L32 30Z" stroke="#D47C4B" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M10 32L22 20L34 32L22 44L10 32Z" stroke="#8E3214" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M30 32L42 20L54 32L42 44L30 32Z" stroke="#D47C4B" stroke-width="2.6" stroke-linejoin="round" />
+          <circle cx="32" cy="32" r="5" fill="#397F78" stroke="#F5E6DA" stroke-width="1.5" />
+        </svg>
+        <div>
+          <span class="brand-title">Key<span>Sutra</span> Docs</span>
+          <span class="brand-sub">Work, Connected Intelligently. — Standalone Demo Guide</span>
+        </div>
+      </a>
+
+      <div class="top-actions">
+        <button id="themeToggleBtn" class="btn" type="button">Switch to Dark Mode</button>
+        <a href="http://localhost:5173" target="_blank" rel="noreferrer" class="btn btn-primary">Launch Live App ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <h4>Getting Started</h4>
+      <a class="nav-link active" href="#overview">1. Platform Overview</a>
+      <a class="nav-link" href="#brand">2. Brand &amp; Design System</a>
+      <a class="nav-link" href="#setup">3. Local Setup &amp; Demo Accounts</a>
+
+      <h4>Interactive User Guide</h4>
+      <a class="nav-link" href="#workflows">4. How to Use Every Feature</a>
+      <a class="nav-link" href="#rbac">5. Roles &amp; Permissions (RBAC)</a>
+      <a class="nav-link" href="#realtime">6. Deadlines &amp; Real-Time Sync</a>
+
+      <h4>Engineering Reference</h4>
+      <a class="nav-link" href="#architecture">7. System Architecture</a>
+      <a class="nav-link" href="#api">8. REST API Reference</a>
+      <a class="nav-link" href="#testing">9. Verification &amp; Tests</a>
+    </aside>
+
+    <!-- Main Documentation Body -->
+    <main class="content">
+
+      <!-- 1. Hero / Overview -->
+      <section id="overview" class="card hero texture-parchment">
+        <span class="ai-pill">✦ Standalone Product Demo &amp; Complete User Documentation</span>
+        <h1>KeySutra — Work, Connected Intelligently.</h1>
+        <p>
+          Welcome to the standalone documentation &amp; demonstration portal for <strong>KeySutra</strong>.
+          KeySutra blends Indian architectural craftsmanship with modern SaaS clarity to provide
+          full-stack task orchestration, an interactive drag-and-drop Kanban board, automated deadline
+          tracking, real-time Socket.IO collaboration, role-based access control, and live database analytics.
+        </p>
+
+        <div class="grid-3">
+          <div class="tile">
+            <div class="tile-title">4-Column Kanban Sutra</div>
+            <p>Drag tasks across To Do, In Progress, In Review, and Completed with optimistic UI updates and database
+              persistence.</p>
+          </div>
+          <div class="tile">
+            <div class="tile-title">Automated Deadline Watch</div>
+            <p>Configurable background scheduler detects approaching &amp; overdue work and delivers deduplicated in-app
+              alerts.</p>
+          </div>
+          <div class="tile">
+            <div class="tile-title">Live Telemetry &amp; RBAC</div>
+            <p>Enforced Admin, Editor, and Viewer boundaries paired with real-time Recharts analytics and audit trails.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Brand & Design System -->
+      <section id="brand" class="card">
+        <h2>Brand Identity &amp; Design System</h2>
+        <p>
+          KeySutra combines <strong>Playfair Display</strong> for editorial headings with <strong>Inter</strong> for
+          crisp UI clarity,
+          supported by both a warm <strong>Sandstone Light</strong> theme and a <strong>Deep Earth Dark</strong> theme.
+        </p>
+
+        <div class="swatch-row">
+          <div class="swatch">
+            <div class="swatch-color" style="background:#8E3214"></div>
+            <div class="swatch-meta"><strong>Terracotta</strong>#8E3214 (Primary)</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#A94B20"></div>
+            <div class="swatch-meta"><strong>Burnt Sienna</strong>#A94B20 (Secondary)</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#D47C4B"></div>
+            <div class="swatch-meta"><strong>Warm Copper</strong>#D47C4B (Accent)</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#F6B58D"></div>
+            <div class="swatch-meta"><strong>Peach</strong>#F6B58D (Dark Accent)</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#397F78"></div>
+            <div class="swatch-meta"><strong>Muted Teal</strong>#397F78 (AI Accent)</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#241711"></div>
+            <div class="swatch-meta"><strong>Deep Earth</strong>#241711 (Dark BG)</div>
+          </div>
+        </div>
+
+        <h3>Logo Variants Included</h3>
+        <div class="grid-2">
+          <div class="tile" style="background:#FAF6F1; color:#38251D;">
+            <div class="tile-title" style="color:#38251D;">Light-Background Horizontal Lockup</div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:10px;">
+              <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+                <rect x="2" y="2" width="60" height="60" rx="16" fill="#F5E6DA" stroke="#E8D6C9" stroke-width="2" />
+                <path d="M32 10L44 22L32 34L20 22L32 10Z" stroke="#8E3214" stroke-width="2.6" stroke-linejoin="round" />
+                <path d="M32 30L44 42L32 54L20 42L32 30Z" stroke="#D47C4B" stroke-width="2.6" stroke-linejoin="round" />
+                <path d="M10 32L22 20L34 32L22 44L10 32Z" stroke="#8E3214" stroke-width="2.6" stroke-linejoin="round" />
+                <path d="M30 32L42 20L54 32L42 44L30 32Z" stroke="#D47C4B" stroke-width="2.6" stroke-linejoin="round" />
+                <circle cx="32" cy="32" r="5" fill="#397F78" stroke="#F5E6DA" stroke-width="1.5" />
+              </svg>
+              <div>
+                <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:20px;color:#38251D;">Key<span
+                    style="color:#8E3214;">Sutra</span></div>
+                <div style="font-size:10px;color:#66564C;">Work, Connected Intelligently.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tile" style="background:#241711; color:#F5DCC3; border-color:#604435;">
+            <div class="tile-title" style="color:#F5DCC3;">Dark-Background Horizontal Lockup</div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:10px;">
+              <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+                <rect x="2" y="2" width="60" height="60" rx="16" fill="#493025" stroke="#604435" stroke-width="2" />
+                <path d="M32 10L44 22L32 34L20 22L32 10Z" stroke="#F5DCC3" stroke-width="2.6" stroke-linejoin="round" />
+                <path d="M32 30L44 42L32 54L20 42L32 30Z" stroke="#F6B58D" stroke-width="2.6" stroke-linejoin="round" />
+                <path d="M10 32L22 20L34 32L22 44L10 32Z" stroke="#F5DCC3" stroke-width="2.6" stroke-linejoin="round" />
+                <path d="M30 32L42 20L54 32L42 44L30 32Z" stroke="#F6B58D" stroke-width="2.6" stroke-linejoin="round" />
+                <circle cx="32" cy="32" r="5" fill="#76B7A8" stroke="#493025" stroke-width="1.5" />
+              </svg>
+              <div>
+                <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:20px;color:#F5DCC3;">Key<span
+                    style="color:#F6B58D;">Sutra</span></div>
+                <div style="font-size:10px;color:#D0AD96;">Work, Connected Intelligently.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Local Setup & Demo Accounts -->
+      <section id="setup" class="card">
+        <h2>Local Setup &amp; Demo Accounts</h2>
+        <p>Run the KeySutra Backend and Frontend locally to experience the live system:</p>
+
+        <pre><code># 1. Start the Backend API &amp; Socket.IO server
+cd Backend
+npm install
+npm run seed    # Seeds demo accounts, team, project, and tasks
+npm start       # Runs at http://localhost:4000
+
+# 2. Start the Frontend React application (new terminal)
+cd Frontend
+npm install
+npm run dev     # Runs at http://localhost:5173</code></pre>
+
+        <h3>Seeded Demo Credentials</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Login Portal</th>
+                <th>Email / Username</th>
+                <th>Password</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge">Admin</span></td>
+                <td><code>/admin-login</code></td>
+                <td><code>admin@keysutra.com</code></td>
+                <td><code>Admin@123456</code></td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-ai">Editor</span></td>
+                <td><code>/employee-login</code></td>
+                <td><code>editor@keysutra.com</code></td>
+                <td><code>Editor@123456</code></td>
+              </tr>
+              <tr>
+                <td><span class="badge">Viewer</span></td>
+                <td><code>/employee-login</code></td>
+                <td><code>viewer@keysutra.com</code></td>
+                <td><code>Viewer@123456</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. How to Use Every Feature (Interactive Tabs) -->
+      <section id="workflows" class="card">
+        <h2>How to Use Every KeySutra Feature</h2>
+        <p>Select a module below for step-by-step usage instructions.</p>
+
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" data-tab="tab-kanban">Kanban &amp; Tasks</button>
+          <button class="tab-btn" data-tab="tab-collab">Comments &amp; Files</button>
+          <button class="tab-btn" data-tab="tab-projects">Projects</button>
+          <button class="tab-btn" data-tab="tab-analytics">Analytics</button>
+          <button class="tab-btn" data-tab="tab-admin">Admin Governance</button>
+        </div>
+
+        <div id="tab-kanban" class="tab-panel active">
+          <h3>Interactive Kanban Board</h3>
+          <ul class="steps">
+            <li><strong>Create a Task:</strong> Click <em>New Task</em> (available to Admins &amp; Editors). Enter
+              Title, Description, Priority (Low/Medium/High/Urgent), Start/Due dates, Project, Team, Tags, and select
+              one or more Assignees.</li>
+            <li><strong>Drag &amp; Drop Status:</strong> Grab any task card and drop it into <em>To Do</em>, <em>In
+                Progress</em>, <em>In Review</em>, or <em>Completed</em>. Status updates immediately in the UI and
+              persists via <code>PATCH /api/v1/tasks/:id/status</code>; failures automatically roll back to the previous
+              column.</li>
+            <li><strong>Search &amp; Filter:</strong> Filter live by keyword, priority, assignee, or click quick pills
+              for <em>My Tasks</em>, <em>Overdue</em>, and <em>Next 48h</em> deadlines.</li>
+          </ul>
+        </div>
+
+        <div id="tab-collab" class="tab-panel">
+          <h3>Real-Time Collaboration Hub</h3>
+          <ul class="steps">
+            <li><strong>Open Task Details:</strong> Click any Kanban card or notification item to open the Task Detail
+              modal, joining the live Socket.IO room for that task.</li>
+            <li><strong>Comments &amp; @Mentions:</strong> Post updates in the Comments tab. Mention teammates with
+              <code>@username</code> to trigger instant in-app notifications. Authors can edit or delete their comments;
+              Admins can moderate any comment.</li>
+            <li><strong>File Attachments:</strong> Upload PDFs, images, docs, or archives up to 10 MB under the
+              Attachments tab. Authorized members can download files securely or remove attachments.</li>
+            <li><strong>Activity Audit Trail:</strong> Every creation, status transition, edit, comment, and file upload
+              is recorded chronologically under <em>Activity History</em>.</li>
+          </ul>
+        </div>
+
+        <div id="tab-projects" class="tab-panel">
+          <h3>Project Management</h3>
+          <ul class="steps">
+            <li><strong>Create a Project:</strong> From the Employee Overview banner, click <em>+ New Project</em>, set
+              a title, scope description, target deadline, and choose contributors.</li>
+            <li><strong>Track &amp; Complete:</strong> Switch to the <em>Projects</em> tab to review active and
+              completed projects, click contributor avatars for profile cards, and click <em>Mark Complete</em> once
+              delivered.</li>
+          </ul>
+        </div>
+
+        <div id="tab-analytics" class="tab-panel">
+          <h3>Analytics &amp; Progress Telemetry</h3>
+          <ul class="steps">
+            <li><strong>Live KPIs:</strong> View Total Tasks, Completed Tasks with completion percentage bar, In
+              Progress, Pending, and Overdue counts calculated directly from MongoDB.</li>
+            <li><strong>Visual Breakdown:</strong> Inspect Tasks by Status, Tasks by Priority, Team Member Performance
+              table, 7-day Upcoming Deadlines, and Recent Activity stream.</li>
+            <li><strong>Scoped Filtering:</strong> Filter metrics by custom Start/End date ranges. Administrators can
+              also slice metrics by Team or individual Member.</li>
+          </ul>
+        </div>
+
+        <div id="tab-admin" class="tab-panel">
+          <h3>Admin Control Center</h3>
+          <ul class="steps">
+            <li><strong>All Members (RBAC Directory):</strong> Create new user accounts, edit job titles, deactivate
+              users, and promote/demote access roles between <em>Viewer</em>, <em>Editor</em>, and <em>Admin</em>.</li>
+            <li><strong>Teams &amp; Guilds:</strong> Group members into functional teams, assign team leads, and
+              associate tasks with teams.</li>
+            <li><strong>Scheduler Settings:</strong> Configure reminder lead time (1–168 hours), background scan
+              frequency (1–1440 minutes), overdue alerts, email dispatch toggle, or trigger a manual deadline check
+              immediately.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. RBAC Matrix -->
+      <section id="rbac" class="card">
+        <h2>Role-Based Access Control (RBAC)</h2>
+        <p>Authorization is enforced on every Express API route via <code>authenticate</code> and
+          <code>requireRoles</code> middleware—never frontend-only.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Action</th>
+                <th>Admin</th>
+                <th>Editor</th>
+                <th>Viewer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>View assigned &amp; team tasks, details, analytics</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <td>Create &amp; edit tasks, drag-and-drop status</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>No (403)</td>
+              </tr>
+              <tr>
+                <td>Add comments &amp; upload attachments (≤10 MB)</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>No (403)</td>
+              </tr>
+              <tr>
+                <td>Delete tasks (with cascade cleanup)</td>
+                <td>Yes</td>
+                <td>No (403)</td>
+                <td>No (403)</td>
+              </tr>
+              <tr>
+                <td>Manage users, RBAC roles, teams, &amp; settings</td>
+                <td>Yes</td>
+                <td>No (403)</td>
+                <td>No (403)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. Deadlines & Real-Time -->
+      <section id="realtime" class="card">
+        <h2>Deadlines &amp; Real-Time Synchronization</h2>
+        <div class="grid-2">
+          <div class="tile">
+            <div class="tile-title">Automated Deadline Scheduler</div>
+            <p>Runs at configurable intervals via <code>deadlineScheduler.js</code>, scanning approaching due dates and
+              overdue tasks. Uses daily composite <code>dedupeKey</code> indexes to guarantee zero duplicate
+              notifications.</p>
+          </div>
+          <div class="tile">
+            <div class="tile-title">Socket.IO Event Rooms</div>
+            <p>Authenticated clients automatically join <code>user:{id}</code>, <code>role:{accessRole}</code>,
+              <code>team:{teamId}</code>, and active <code>task:{taskId}</code> rooms to receive instant task, comment,
+              attachment, and notification updates.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Architecture -->
+      <section id="architecture" class="card">
+        <h2>System Architecture</h2>
+        <pre><code>KeySutra Architecture
+├── Frontend/ (React 19 + Vite 6 + Tailwind CSS + Socket.IO Client + Recharts)
+│   ├── src/styles/tokens.css &amp; textures.css (Light/Dark tokens + Heritage SVG textures)
+│   ├── src/components/Brand/ (KeySutraLogo.jsx, ThemeToggle.jsx, AIBadge.jsx)
+│   ├── src/Context/ (ThemeContext, AuthContext, SocketContext, EmployeeContext)
+│   └── src/components/ (KanbanBoard, TaskModal, TaskDetailModal, AnalyticsDashboard, NotificationCenter)
+├── Backend/ (Node.js + Express 4 + Mongoose 8 + Socket.IO 4 + Multer)
+│   ├── middlewares/authMiddleware.js (JWT + RBAC enforcement)
+│   ├── services/ (accessService, notificationService, deadlineScheduler, activityService)
+│   ├── controllers/ &amp; routes/ (REST API v1)
+│   └── tests/integration.test.js (29 automated integration tests)
+└── demo-docs/ (This standalone documentation &amp; demo portal)</code></pre>
+      </section>
+
+      <!-- 8. API Reference -->
+      <section id="api" class="card">
+        <h2>REST API v1 Reference</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Method &amp; Endpoint</th>
+                <th>Purpose</th>
+                <th>Access</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>POST /api/v1/loginEmployee</code></td>
+                <td>Authenticate member and issue JWT</td>
+                <td>Public (Rate Limited)</td>
+              </tr>
+              <tr>
+                <td><code>POST /api/v1/loginAdmin</code></td>
+                <td>Authenticate administrator</td>
+                <td>Public (Rate Limited)</td>
+              </tr>
+              <tr>
+                <td><code>GET /api/v1/me</code></td>
+                <td>Get authenticated profile &amp; RBAC role</td>
+                <td>Authenticated</td>
+              </tr>
+              <tr>
+                <td><code>GET /api/v1/tasks</code></td>
+                <td>Search, filter, sort, and paginate tasks</td>
+                <td>Authenticated (Scoped)</td>
+              </tr>
+              <tr>
+                <td><code>POST /api/v1/tasks</code></td>
+                <td>Create task &amp; notify assignees</td>
+                <td>Admin, Editor</td>
+              </tr>
+              <tr>
+                <td><code>PATCH /api/v1/tasks/:id/status</code></td>
+                <td>Persist Kanban column/position changes</td>
+                <td>Admin, Editor</td>
+              </tr>
+              <tr>
+                <td><code>DELETE /api/v1/tasks/:id</code></td>
+                <td>Delete task + cascade comments/files</td>
+                <td>Admin</td>
+              </tr>
+              <tr>
+                <td><code>POST /api/v1/tasks/:id/comments</code></td>
+                <td>Add comment with @mention alerts</td>
+                <td>Admin, Editor</td>
+              </tr>
+              <tr>
+                <td><code>POST /api/v1/tasks/:id/attachments</code></td>
+                <td>Upload attachment (max 10 MB)</td>
+                <td>Admin, Editor</td>
+              </tr>
+              <tr>
+                <td><code>GET /api/v1/notifications</code></td>
+                <td>Fetch user notifications &amp; unread count</td>
+                <td>Authenticated</td>
+              </tr>
+              <tr>
+                <td><code>GET /api/v1/analytics</code></td>
+                <td>Live KPIs, status/priority, member stats</td>
+                <td>Authenticated (Scoped)</td>
+              </tr>
+              <tr>
+                <td><code>GET / PATCH /api/v1/users</code></td>
+                <td>User directory &amp; role assignments</td>
+                <td>Admin</td>
+              </tr>
+              <tr>
+                <td><code>GET / PATCH /api/v1/settings</code></td>
+                <td>Scheduler intervals &amp; reminder hours</td>
+                <td>Admin</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 9. Testing -->
+      <section id="testing" class="card">
+        <h2>Verification &amp; Quality Commands</h2>
+        <pre><code># Run Backend Integration Tests (29 tests across 9 suites)
+cd Backend &amp;&amp; npm test
+
+# Build &amp; Lint KeySutra Frontend
+cd Frontend &amp;&amp; npm run build &amp;&amp; npm run lint</code></pre>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Light / Dark Theme Toggle with localStorage persistence
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggleBtn');
+      const KEY = 'keysutra-docs-theme';
+
+      function applyTheme(t) {
+        root.setAttribute('data-theme', t);
+        btn.textContent = t === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+        try { localStorage.setItem(KEY, t); } catch (e) { }
+      }
+
+      const saved = (() => {
+        try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      })();
+      applyTheme(saved === 'dark' ? 'dark' : 'light');
+
+      btn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+
+      // Interactive Workflow Tabs
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      tabBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          tabBtns.forEach((x) => x.classList.remove('active'));
+          tabPanels.forEach((p) => p.classList.remove('active'));
+          b.classList.add('active');
+          const target = document.getElementById(b.getAttribute('data-tab'));
+          if (target) target.classList.add('active');
+        });
+      });
+
+      // Active sidebar link highlight on click
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          navLinks.forEach((l) => l.classList.remove('active'));
+          link.classList.add('active');
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,78 @@
+/* ==========================================================================
+   KeySutra Ancient Indian Texture System
+   Subtle, readable, vector-first heritage textures supporting Light & Dark
+   ========================================================================== */
+
+/* 1. texture-parchment: Warm handcrafted sandstone / paper grain */
+.texture-parchment {
+  position: relative;
+  background-image:
+    radial-gradient(circle at 18% 22%, var(--ks-parchment-tint) 0%, transparent 55%),
+    radial-gradient(circle at 84% 78%, var(--ks-parchment-tint) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* 2. texture-jaali: Geometric carved lattice screen (low-opacity heritage backdrop) */
+.texture-jaali {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%238E3214' stroke-opacity='0.07' stroke-width='1'%3E%3Cpath d='M32 0L64 32L32 64L0 32Z'/%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3Cpath d='M32 14L50 32L32 50L14 32Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+[data-theme="dark"] .texture-jaali {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23F6B58D' stroke-opacity='0.075' stroke-width='1'%3E%3Cpath d='M32 0L64 32L32 64L0 32Z'/%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3Cpath d='M32 14L50 32L32 50L14 32Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* 3. texture-arch: Delicate cusp arch border & architectural header pattern */
+.texture-arch {
+  position: relative;
+  overflow: hidden;
+}
+
+.texture-arch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80' viewBox='0 0 160 80'%3E%3Cpath d='M0 80 C0 42 36 16 80 6 C124 16 160 42 160 80' fill='none' stroke='%238E3214' stroke-opacity='0.08' stroke-width='1.2'/%3E%3Cpath d='M20 80 C20 50 48 28 80 18 C112 28 140 50 140 80' fill='none' stroke='%23D47C4B' stroke-opacity='0.09' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: 220px 110px;
+}
+
+[data-theme="dark"] .texture-arch::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80' viewBox='0 0 160 80'%3E%3Cpath d='M0 80 C0 42 36 16 80 6 C124 16 160 42 160 80' fill='none' stroke='%23F6B58D' stroke-opacity='0.09' stroke-width='1.2'/%3E%3Cpath d='M20 80 C20 50 48 28 80 18 C112 28 140 50 140 80' fill='none' stroke='%23D47C4B' stroke-opacity='0.10' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* 4. texture-floral: Light ornamental palace lotus/carving for empty states */
+.texture-floral {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23A94B20' stroke-opacity='0.07' stroke-width='1.1'%3E%3Ccircle cx='70' cy='70' r='28'/%3E%3Cpath d='M70 28 C82 44 82 58 70 70 C58 58 58 44 70 28Z'/%3E%3Cpath d='M70 112 C82 96 82 82 70 70 C58 82 58 96 70 112Z'/%3E%3Cpath d='M28 70 C44 58 58 58 70 70 C58 82 44 82 28 70Z'/%3E%3Cpath d='M112 70 C96 58 82 58 70 70 C82 82 96 82 112 70Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 132px 132px;
+}
+
+[data-theme="dark"] .texture-floral {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23F6B58D' stroke-opacity='0.08' stroke-width='1.1'%3E%3Ccircle cx='70' cy='70' r='28'/%3E%3Cpath d='M70 28 C82 44 82 58 70 70 C58 58 58 44 70 28Z'/%3E%3Cpath d='M70 112 C82 96 82 82 70 70 C58 82 58 96 70 112Z'/%3E%3Cpath d='M28 70 C44 58 58 58 70 70 C58 82 44 82 28 70Z'/%3E%3Cpath d='M112 70 C96 58 82 58 70 70 C82 82 96 82 112 70Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* 5. texture-manuscript: Fine manuscript lines & muted-teal geometric grid for AI/insight panels */
+.texture-manuscript {
+  background-image:
+    linear-gradient(to bottom, transparent 23px, var(--ks-texture-ai-stroke) 24px),
+    radial-gradient(circle at top right, var(--ks-ai-soft), transparent 60%);
+  background-size: 100% 24px, 100% 100%;
+}
+
+/* Ornamental Sutra Divider */
+.sutra-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--ks-border-strong) 20%,
+    var(--ks-brand-accent) 50%,
+    var(--ks-border-strong) 80%,
+    transparent 100%
+  );
+  opacity: 0.65;
+}
